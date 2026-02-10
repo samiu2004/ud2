@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>United Discount Marketing | Future Systems</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. CORE VARIABLES --- */
+        :root {
+            --bg-dark: #050510;
+            --neon-blue: #00f2ff;
+            --neon-purple: #bd00ff;
+            --glass-panel: rgba(255, 255, 255, 0.03);
+            --header-height: 80px; /* Fixed height for the header */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+            /* CRITICAL FIX: Pushes content down so the fixed header doesn't cover it */
+            padding-top: var(--header-height); 
+        }
+
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        a { text-decoration: none; color: white; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- 2. FIXED HORIZONTAL HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background: rgba(5, 5, 16, 0.85); /* Dark transparent bg */
+            backdrop-filter: blur(20px); /* Frosted glass effect */
+            border-bottom: 1px solid rgba(0, 242, 255, 0.15);
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            justify-content: space-between; /* Pushes items to edges */
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        /* RIGHT SIDE: LOGO */
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-align: right;
+            line-height: 1.1;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #fff, var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            order: 2; /* Forces Logo to the Right */
+        }
+
+        /* LEFT SIDE: NAVIGATION */
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            order: 1; /* Forces Nav to the Left */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            position: relative;
+            color: #ccc;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* NEON BUTTON */
+        .btn-neon {
+            padding: 10px 30px;
+            background: transparent;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .btn-neon:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 25px var(--neon-blue);
+        }
+
+        /* --- 3. HERO SECTION (CGI Style) --- */
+        .hero {
+            min-height: calc(100vh - var(--header-height));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at center, #111122 0%, #050510 100%);
+            overflow: hidden;
+        }
+
+        /* Animated Grid Background */
+        .grid-bg {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(rgba(0, 242, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg);
+            animation: moveGrid 20s linear infinite;
+            top: -50%;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            width: 100%;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text span {
+            color: var(--neon-purple);
+            text-shadow: 0 0 20px rgba(189, 0, 255, 0.6);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        /* ROTATING 3D CUBE ANIMATION */
+        .scene {
+            width: 300px;
+            height: 300px;
+            perspective: 600px;
+            margin: 0 auto;
+        }
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 12s infinite linear;
+        }
+        .face {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 2px solid var(--neon-blue);
+            background: rgba(0, 242, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+        .front  { transform: rotateY(0deg) translateZ(150px); }
+        .back   { transform: rotateY(180deg) translateZ(150px); }
+        .right  { transform: rotateY(90deg) translateZ(150px); }
+        .left   { transform: rotateY(-90deg) translateZ(150px); }
+        .top    { transform: rotateX(90deg) translateZ(150px); }
+        .bottom { transform: rotateX(-90deg) translateZ(150px); }
+
+        @keyframes rotateCube {
+            from { transform: rotateX(0deg) rotateY(0deg); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        /* --- 4. SERVICES (Glass Cards) --- */
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .glass-card {
+            background: var(--glass-panel);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 12px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            border-color: var(--neon-purple);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .glass-card i {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+        }
+
+        .glass-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .glass-card p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* --- 5. CONTACT SECTION --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: rgba(255,255,255,0.02);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            background: #0a0a1a;
+            border: 1px solid #333;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            border-radius: 5px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .scene { margin-top: 50px; transform: scale(0.8); }
+            .header-inner { flex-direction: column-reverse; padding: 20px; height: auto; }
+            header { height: auto; position: relative; } /* Un-sticks header on mobile for better space */
+            body { padding-top: 0; }
+            .nav-wrapper { flex-direction: column; width: 100%; margin-top: 20px; }
+            .nav-links { flex-direction: column; align-items: center; gap: 15px; }
+            .logo { text-align: center; margin-bottom: 10px; }
+            .contact-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="nav-wrapper">
+                <a href="#contact" class="btn-neon">Get Started</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="logo">
+                United Discount<br>
+                <span style="font-size: 0.7em; color: var(--neon-blue);">Marketing LLC</span>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="grid-bg"></div> <div class="hero-content">
+            <div class="hero-text">
+                <h3 style="color: var(--neon-blue); margin-bottom: 10px;">System Online</h3>
+                <h1>DIGITAL<br><span>DOMINANCE</span><br>INITIATED</h1>
+                <p>We engineer high-performance marketing funnels specifically for the US market. Affordable. Data-Driven. Unstoppable.</p>
+                <div style="display: flex; gap: 20px;">
+                    <a href="#contact" class="btn-neon">Deploy Strategy</a>
+                    <a href="#services" style="padding: 10px 30px; border: 1px solid #555; border-radius: 0; color: white;">View Data</a>
+                </div>
+            </div>
+
+            <div class="scene">
+                <div class="cube">
+                    <div class="cube-face front"><i class="fas fa-rocket"></i></div>
+                    <div class="cube-face back"><i class="fas fa-chart-bar"></i></div>
+                    <div class="cube-face right"><i class="fas fa-search"></i></div>
+                    <div class="cube-face left"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="cube-face top">SEO</div>
+                    <div class="cube-face bottom">ADS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section">
+        <h2 class="section-title">Core <span style="color: var(--neon-blue);">Modules</span></h2>
+        <div class="card-grid">
+            <div class="glass-card">
+                <i class="fas fa-bullseye"></i>
+                <h3>Precision Targeting</h3>
+                <p>Advanced algorithmic targeting to find customers who are ready to buy now. Stop wasting budget on cold leads.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-layer-group"></i>
+                <h3>Full Stack SEO</h3>
+                <p>We restructure your digital footprint to dominate Google rankings using semantic search strategies.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fas fa-robot"></i>
+                <h3>Auto-Funnels</h3>
+                <p>24/7 Sales systems. We build the landing pages and email automations that generate revenue while you sleep.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title">Establish <span style="color: var(--neon-purple);">Connection</span></h2>
+        
+        <div class="contact-layout">
+            <div>
+                <h3 style="margin-bottom: 20px;">Headquarters Uplink</h3>
+                <p style="color: #aaa; margin-bottom: 30px;">
+                    <i class="fas fa-map-marker-alt" style="color: var(--neon-blue); margin-right: 10px;"></i>
+                    7901 4th St N #19893, St. Petersburg, FL
+                </p>
+                <p style="color: #aaa; margin-bottom: 30px;">
+                    <i class="fas fa-envelope" style="color: var(--neon-blue); margin-right: 10px;"></i>
+                    info@udmarketing.online
+                </p>
+                <p style="color: #aaa; margin-bottom: 30px;">
+                    <i class="fas fa-phone" style="color: var(--neon-blue); margin-right: 10px;"></i>
+                    +92 03164248897
+                </p>
+                
+                <div style="border: 1px solid var(--neon-blue); padding: 5px; opacity: 0.8;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3525.864325985392!2d-82.63999968493356!3d27.838402982737654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88c2e68407337323%3A0x673960d1370243e8!2s7901%204th%20St%20N%20%2319893%2C%20St.%20Petersburg%2C%20FL%2033702!5e0!3m2!1sen!2sus!4v1677610000000!5m2!1sen!2sus" 
+                        width="100%" height="250" 
+                        style="border:0; filter: invert(90%) hue-rotate(180deg);" 
+                        allowfullscreen="">
+                    </iframe>
+                </div>
+            </div>
+
+            <form>
+                <div class="input-group">
+                    <label>Entity ID (Name)</label>
+                    <input type="text" class="input-field" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Comms Link (Email)</label>
+                    <input type="email" class="input-field" placeholder="email@company.com">
+                </div>
+                <div class="input-group">
+                    <label>Objective</label>
+                    <select class="input-field">
+                        <option>Increase Revenue (PPC)</option>
+                        <option>Organic Growth (SEO)</option>
+                        <option>System Overhaul (Web Dev)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Message Data</label>
+                    <textarea class="input-field" rows="4"></textarea>
+                </div>
+                <button type="button" class="btn-neon" style="width: 100%;">TRANSMIT INQUIRY</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; border-top: 1px solid #333; color: #555;">
+        <p>&copy; 2024 United Discount Marketing LLC. All Systems Functional.</p>
+    </footer>
+
+</body>
+</html>
